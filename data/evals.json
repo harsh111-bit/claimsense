@@ -1,0 +1,10 @@
+[
+  {"id": "CLM-1001", "incident_type": "collision", "amount": 48000, "failed_rules": [], "flags": ["THIRD_PARTY_RECOVERY"], "clauses_include": ["C11"], "status": "ready"},
+  {"id": "CLM-1002", "incident_type": "flood", "amount": 180000, "failed_rules": ["NOTICE_48H"], "flags": ["FLOOD_COVERED"], "blocked": ["LATE_NOTICE_WAIVER"], "clauses_include": ["C9"], "status": "needs_review"},
+  {"id": "CLM-1003", "incident_type": "theft", "amount": 420000, "failed_rules": ["NOTICE_48H", "THEFT_FIR_24H"], "flags": ["THEFT_SINGLE_KEY"], "clauses_include": ["C8"], "status": "needs_review"},
+  {"id": "CLM-1004", "incident_type": "collision", "amount": 650000, "failed_rules": ["WITHIN_LIMIT"], "flags": [], "clauses_include": [], "status": "needs_review"},
+  {"id": "CLM-1005", "incident_type": "collision", "amount": 22000, "failed_rules": ["IN_POLICY_PERIOD", "NOTICE_48H"], "flags": [], "clauses_include": [], "status": "needs_review"},
+  {"id": "CLM-1006", "incident_type": "collision", "amount": 35000, "failed_rules": [], "flags": ["ALCOHOL_EXCLUSION"], "clauses_include": ["C5"], "status": "needs_review"},
+  {"id": "CLM-1007", "incident_type": "collision", "amount": 60000, "failed_rules": [], "flags": ["COMMERCIAL_USE"], "clauses_include": ["C10"], "status": "needs_review"},
+  {"id": "CLM-1008", "incident_type": "natural_calamity", "amount": 75000, "failed_rules": [], "flags": ["STORM_COVERED"], "clauses_include": ["C9"], "status": "ready", "extract_attempts": 2}
+]

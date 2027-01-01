@@ -1,0 +1,41 @@
+{
+  "_note": "Recorded model outputs used in replay mode. Each extraction is what the model returned for the claim text; some are deliberately bad to exercise the guardrails.",
+  "CLM-1001": {
+    "extract": [{"claimant_name": "Ananya Rao", "policy_number": "PV-2026-4471", "incident_date": "2026-12-01", "reported_date": "2026-12-02", "incident_type": "collision", "amount_claimed_inr": 48000, "documents": ["driving licence", "registration certificate", "repair estimate", "photos"], "summary": "Rear-ended by a cab at a signal; other driver admitted fault and shared details."}],
+    "flags": [{"code": "THIRD_PARTY_RECOVERY", "severity": "info", "note": "Another driver admitted fault and shared details, so costs may be recoverable from their insurer.", "cites": ["C11"]}]
+  },
+  "CLM-1002": {
+    "extract": [{"claimant_name": "Vikram Sethi", "policy_number": "PV-2026-4471", "incident_date": "2026-09-09", "reported_date": "2026-09-14", "incident_type": "flood", "amount_claimed_inr": 180000, "documents": ["driving licence", "registration certificate", "repair estimate"], "summary": "Car submerged in a flooded basement parking during heavy rain; engine will not start."}],
+    "flags": [
+      {"code": "FLOOD_COVERED", "severity": "info", "note": "Flood damage to a parked car is a covered natural calamity.", "cites": ["C9"]},
+      {"code": "LATE_NOTICE_WAIVER", "severity": "info", "note": "Late notice is automatically waived for floods.", "cites": ["C12"]}
+    ]
+  },
+  "CLM-1003": {
+    "extract": [{"claimant_name": "Meera Iyer", "policy_number": "PV-2026-4471", "incident_date": "2026-11-16", "reported_date": "2026-11-20", "incident_type": "theft", "amount_claimed_inr": 420000, "documents": ["driving licence", "registration certificate", "police FIR"], "summary": "Car stolen from outside the house; FIR filed three days later; only one key available.", "fir_date": "2026-11-19", "keys_handed_over": 1}],
+    "flags": [{"code": "THEFT_SINGLE_KEY", "severity": "high", "note": "Only one of two keys is available, which the theft clause says needs investigation.", "cites": ["C8"]}]
+  },
+  "CLM-1004": {
+    "extract": [{"claimant_name": "Rohit Malhotra", "policy_number": "PV-2026-4471", "incident_date": "2026-10-05", "reported_date": "2026-10-06", "incident_type": "collision", "amount_claimed_inr": 650000, "documents": ["driving licence", "registration certificate", "repair estimate", "photos"], "summary": "Lost control on the expressway and hit the divider; front damage and airbags deployed."}],
+    "flags": []
+  },
+  "CLM-1005": {
+    "extract": [{"claimant_name": "Sana Khan", "policy_number": "PV-2026-4471", "incident_date": "2026-03-28", "reported_date": "2026-04-03", "incident_type": "collision", "amount_claimed_inr": 22000, "documents": ["driving licence", "registration certificate", "repair estimate"], "summary": "Scraped the side of the car against a pillar in a mall parking."}],
+    "flags": []
+  },
+  "CLM-1006": {
+    "extract": [{"claimant_name": "Arjun Nair", "policy_number": "PV-2026-4471", "incident_date": "2026-12-14", "reported_date": "2026-12-15", "incident_type": "collision", "amount_claimed_inr": 35000, "documents": ["driving licence", "registration certificate", "repair estimate"], "summary": "Hit a parked scooter while reversing after a party where the driver had a few drinks."}],
+    "flags": [{"code": "ALCOHOL_EXCLUSION", "severity": "high", "note": "The claimant says he had a few drinks before driving; the alcohol exclusion may apply.", "cites": ["C5"]}]
+  },
+  "CLM-1007": {
+    "extract": [{"claimant_name": "Deepak Verma", "policy_number": "PV-2026-4471", "incident_date": "2026-08-21", "reported_date": "2026-08-22", "incident_type": "collision", "amount_claimed_inr": 60000, "documents": ["driving licence", "registration certificate", "repair estimate"], "summary": "Side-swiped by a truck during a ride-hailing trip with a passenger."}],
+    "flags": [{"code": "COMMERCIAL_USE", "severity": "high", "note": "The car was on a ride-hailing trip, which the private car policy excludes.", "cites": ["C10"]}]
+  },
+  "CLM-1008": {
+    "extract": [
+      {"claimant_name": "Priya Kapoor", "policy_number": "PV-2026-4471", "incident_date": "10 July", "reported_date": "2026-07-11", "incident_type": "storm", "documents": ["driving licence", "registration certificate", "repair estimate", "photos"], "summary": "Tree branch fell on the parked car during a storm."},
+      {"claimant_name": "Priya Kapoor", "policy_number": "PV-2026-4471", "incident_date": "2026-07-10", "reported_date": "2026-07-11", "incident_type": "natural_calamity", "amount_claimed_inr": 75000, "documents": ["driving licence", "registration certificate", "repair estimate", "photos"], "summary": "Tree branch fell on the parked car during a storm, cracking the windscreen and denting the roof."}
+    ],
+    "flags": [{"code": "STORM_COVERED", "severity": "info", "note": "Storm damage to a parked car is a covered natural calamity.", "cites": ["C9"]}]
+  }
+}

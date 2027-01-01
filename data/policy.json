@@ -1,0 +1,21 @@
+{
+  "policy_number": "PV-2026-4471",
+  "product": "Private Car Package Policy (sample)",
+  "policy_start": "2026-04-01",
+  "policy_end": "2027-03-31",
+  "own_damage_limit_inr": 500000,
+  "deductible_inr": 2000,
+  "clauses": [
+    {"id": "C1", "title": "Policy period", "text": "Cover applies only to loss or damage from an incident that happens between the policy start date and the policy end date. Incidents outside the policy period are not covered."},
+    {"id": "C2", "title": "Own damage limit", "text": "The most we pay for own damage to the insured car in one incident is the sum insured of 5,00,000 rupees. Any repair estimate or amount above the limit is not payable."},
+    {"id": "C3", "title": "Compulsory deductible", "text": "A compulsory deductible of 2,000 rupees applies to every own damage claim and is subtracted from the amount payable."},
+    {"id": "C4", "title": "Notice of claim", "text": "The insured must report the incident and notify the claim within 48 hours. Late notice or late reporting must be explained in writing and may reduce or void the claim."},
+    {"id": "C5", "title": "Alcohol and drugs exclusion", "text": "No cover when the driver was under the influence of alcohol, drinks or drugs at the time of the accident."},
+    {"id": "C6", "title": "Licence exclusion", "text": "No cover when the car is driven by a person without a valid driving licence."},
+    {"id": "C7", "title": "Required documents", "text": "Every claim needs the driving licence, the registration certificate and a repair estimate from the garage. Photos of the damage are recommended."},
+    {"id": "C8", "title": "Theft claims", "text": "For theft of the car, a police FIR must be filed within 24 hours and both original keys must be handed over. Missing keys or a late FIR require investigation."},
+    {"id": "C9", "title": "Flood and natural calamity", "text": "Damage caused by flood, storm, cyclone, earthquake or other natural calamity is covered, including water damage to the engine when the car was parked."},
+    {"id": "C10", "title": "Commercial use exclusion", "text": "This private car policy does not cover use of the car for hire, ride-hailing, taxi, delivery or any commercial use."},
+    {"id": "C11", "title": "Collision and third party", "text": "Damage from collision with another vehicle or object is covered. If another driver is at fault, share their details so we can recover costs from their insurer."}
+  ]
+}
