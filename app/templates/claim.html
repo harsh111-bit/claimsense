@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}{{ c.id }} · ClaimSense{% endblock %}{% block body %}
+<p><a href="/">‹ Queue</a></p>
+<h1>{{ c.id }} <span class="badge s-{{ c.status }}" style="font-size:14px;vertical-align:middle">{{ c.status.replace('_',' ') }}</span></h1>
+<p class="sub">Received {{ c.received }} by {{ c.channel }} · Policy {{ policy.policy_number }} ({{ policy.product }})</p>
+<div class="card"><b>Claim as received</b><p style="margin:6px 0 0">{{ c.text }}</p></div>
+<form method="post" action="/claims/{{ c.id }}/process"><button>{{ 'Run AI intake' if c.status=='received' else 'Run AI intake again' }}</button></form>
+
+{% if c.status == 'needs_human' %}<div class="card"><b class="fail">Sent to a person</b><p>{{ c.result.reason }}</p></div>{% endif %}
+
+{% if c.extraction %}{% set r = c.result %}
+<h2>Extracted fields <span class="note">(validated against a Pydantic schema)</span></h2>
+<table>{% for k, v in c.extraction.items() if v is not none %}<tr><th style="width:220px">{{ k.replace('_',' ') }}</th><td>{{ v if v is not iterable or v is string else v|join(', ') }}</td></tr>{% endfor %}</table>
+
+<h2>Policy rules <span class="note">(checked in code, not by the model)</span></h2>
+<table>{% for x in r.rules %}<tr><td class="{{ 'pass' if x.passed else 'fail' }}" style="width:70px">{{ 'Pass' if x.passed else 'Fail' }}</td><td style="width:200px">{{ x.code }} <span class="mut">({{ x.clause }})</span></td><td>{{ x.detail }}</td></tr>{% endfor %}</table>
+
+<h2>Relevant clauses <span class="note">(BM25 retrieval)</span></h2>
+<div class="grid">{% for cl in r.clauses %}<div class="card" style="margin:0"><b>{{ cl.id }} · {{ cl.title }}</b> <span class="note">score {{ cl.score }}</span><p style="margin:6px 0 0;font-size:14px">{{ cl.text }}</p></div>{% endfor %}</div>
+
+<h2>AI risk flags</h2>
+{% if r.flags %}<table>{% for f in r.flags %}<tr><td class="{{ f.severity }}" style="width:70px">{{ f.severity }}</td><td style="width:200px">{{ f.code }}</td><td>{{ f.note }} <span class="mut">Cites {{ f.cites|join(', ') }}</span></td></tr>{% endfor %}</table>{% else %}<p class="mut">No flags.</p>{% endif %}
+{% if r.rejected_flags %}<div class="card"><b class="fail">Blocked by the citation guard</b>{% for x in r.rejected_flags %}<p style="margin:6px 0 0">“{{ x.flag.note }}” was not shown to the reviewer: {{ x.reason }}.</p>{% endfor %}</div>{% endif %}
+
+<div class="card"><b>Suggestion: {{ r.suggestion }}</b>{% if r.suggested_payable_inr %}<p style="margin:6px 0 0">Payable after the ₹{{ '{:,}'.format(policy.deductible_inr) }} deductible: <b>₹{{ '{:,}'.format(r.suggested_payable_inr) }}</b></p>{% endif %}
+<p class="note">The reviewer decides. The AI cannot approve or reject a claim.</p>
+<form method="post" action="/claims/{{ c.id }}/review"><textarea name="note" rows="2" placeholder="Reviewer note (optional)"></textarea>
+<div class="row" style="margin-top:8px"><button name="decision" value="approved">Approve</button><button class="sec" name="decision" value="rejected">Reject</button></div></form></div>
+{% endif %}
+
+{% if c.reviews %}<h2>Decisions</h2><table>{% for v in c.reviews %}<tr><td class="s-{{ v.decision }}" style="width:100px">{{ v.decision }}</td><td>{{ v.note or '—' }}</td><td class="mut">{{ v.created_at.strftime('%d %b %Y %H:%M') }} UTC</td></tr>{% endfor %}</table>{% endif %}
+
+{% if c.runs %}<h2>Audit trail <span class="note">(every model call)</span></h2><table>
+{% for run in c.runs %}<tr><td style="width:110px">{{ run.step }}{% if run.step=='extract' %} #{{ run.attempt+1 }}{% endif %}</td><td style="width:70px" class="{{ 'pass' if run.valid else 'fail' }}">{{ 'valid' if run.valid else 'rejected' }}</td>
+<td><span class="mut">{{ run.model }}</span>{% if run.error %}<br><span class="fail">{{ run.error }}</span>{% endif %}<details><summary class="note">Raw output</summary><pre>{{ run.output|tojson(indent=2) }}</pre></details></td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}

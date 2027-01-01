@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Claims queue</h1>
+<p class="sub">The AI reads each claim, fills in the fields, finds the policy clauses and flags risks. A person makes every decision.{% if mode=='replay' %} This demo replays recorded model outputs, so it costs nothing to run.{% endif %}</p>
+<div class="row"><form method="post" action="/process-all"><button>Run AI intake on new claims</button></form><form method="post" action="/reset"><button class="sec">Reset demo</button></form></div>
+<table style="margin-top:18px"><tr><th>Claim</th><th>Received</th><th>Channel</th><th>First line</th><th>Status</th></tr>
+{% for c in claims %}<tr><td><a href="/claims/{{ c.id }}">{{ c.id }}</a></td><td>{{ c.received }}</td><td>{{ c.channel }}</td><td class="mut">{{ c.text[:70] }}…</td>
+<td><span class="badge s-{{ c.status }}">{{ c.status.replace('_',' ') }}</span></td></tr>{% endfor %}</table>
+<p class="note">Demo data resets when the server restarts.</p>
+{% endblock %}

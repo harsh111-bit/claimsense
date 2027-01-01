@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ClaimSense{% endblock %}</title>
+<style>
+:root{--bg:#fff;--alt:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--hair:#d2d2d7;--link:#0066cc;--ok:#1a7f37;--warn:#b35900;--bad:#c62828;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--alt:#161617;--ink:#f5f5f7;--mut:#86868b;--hair:#424245;--link:#2997ff;--ok:#3fb950;--warn:#f0883e;--bad:#ff6b6b;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--hair);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+header .wrap{display:flex;gap:20px;align-items:center;height:52px}header b{font-size:16px}header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+main{padding:32px 0 64px}h1{font-size:34px;letter-spacing:-.02em;margin:0 0 6px}h2{font-size:20px;margin:32px 0 10px}p.sub{color:var(--mut);margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--alt)}
+.s-ready,.s-approved,.pass{color:var(--ok)}.s-needs_review,.medium{color:var(--warn)}.s-rejected,.s-needs_human,.fail,.high{color:var(--bad)}
+.card{background:var(--alt);border-radius:14px;padding:18px 20px;margin:12px 0}
+button{font:inherit;font-size:14px;border:0;border-radius:99px;padding:8px 16px;background:#0071e3;color:#fff;cursor:pointer}button.sec{background:transparent;color:var(--link);border:1px solid var(--hair)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--hair);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0}
+.note{font-size:13px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+</style></head><body>
+<header><div class="wrap"><b><a href="/" style="color:inherit">ClaimSense</a></b><span class="note">AI claim intake · {{ 'replay mode' if mode=='replay' else 'live mode' }}</span>
+<nav><a href="/">Queue</a><a href="/about">How it works</a><a href="/docs">API</a><a href="https://github.com/harsh111-bit/claimsense">Code</a></nav></div></header>
+<main class="wrap">{% block body %}{% endblock %}</main></body></html>

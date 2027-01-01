@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}How it works · ClaimSense{% endblock %}{% block body %}
+<h1>How ClaimSense works</h1>
+<p class="sub">A Python service for insurance claim intake where the AI helps and a person decides.</p>
+<ol style="line-height:1.8">
+<li><b>Extract.</b> The model turns the claim text into structured fields. The output must validate against a Pydantic schema; one retry is allowed, then the claim goes to a person.</li>
+<li><b>Retrieve.</b> BM25 search finds the policy clauses most relevant to the incident.</li>
+<li><b>Check.</b> Plain Python rules check the policy period, the limit, the 48-hour notice, theft FIR timing and required documents. Rules, not the model, decide what the policy allows.</li>
+<li><b>Flag.</b> The model adds risk notes, each citing clauses. Any note citing a clause that was not retrieved or checked is blocked before the reviewer sees it.</li>
+<li><b>Decide.</b> A reviewer approves or rejects. Every model call is stored in an audit trail.</li>
+</ol>
+<h2>Stack</h2><p>Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic 2, Jinja2, SQLite or PostgreSQL, pytest with evals in GitHub Actions, deployed on Vercel.</p>
+<h2>Replay mode</h2><p>The public demo replays recorded model outputs, including a malformed extraction and an invented clause citation, so the guardrails can be seen working at no cost. Live mode calls the Claude API with forced tool use when <code>CLAIMSENSE_MODE=live</code> and an API key are set.</p>
+{% endblock %}
